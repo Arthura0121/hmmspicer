@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AP World History — Ultimate Cheatsheet</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@400;600;700&display=swap');
+
+  :root {
+    --c1: #1a1a2e;   /* deep navy */
+    --c2: #16213e;
+    --c3: #0f3460;
+    --acc1: #e94560;  /* red accent */
+    --acc2: #f5a623;  /* gold */
+    --acc3: #4ecdc4;  /* teal */
+    --acc4: #a8e6cf;  /* mint */
+    --acc5: #c3a6ff;  /* lavender */
+    --acc6: #ff8b94;  /* coral */
+    --text: #1a1a2e;
+    --bg: #f9f7f0;
+    --col-border: #ccc;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 7.8pt;
+    color: var(--text);
+    line-height: 1.35;
+  }
+
+  /* ---- PAGE LAYOUT ---- */
+  .page {
+    width: 11in;
+    min-height: 8.5in;
+    margin: 0 auto;
+    padding: 0.28in 0.28in 0.22in;
+    background: white;
+  }
+
+  @media print {
+    body { background: white; }
+    .page { margin: 0; padding: 0.25in 0.25in 0.2in; page-break-after: always; }
+    .no-break { page-break-inside: avoid; }
+  }
+
+  /* ---- HEADER ---- */
+  .main-header {
+    background: var(--c1);
+    color: white;
+    padding: 7px 14px;
+    border-radius: 5px;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .main-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18pt;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    color: var(--acc2);
+  }
+  .main-header .subtitle {
+    font-size: 8pt;
+    color: #aad4f5;
+    margin-top: 1px;
+  }
+  .main-header .exam-info {
+    text-align: right;
+    font-size: 7.2pt;
+    color: #ccc;
+    line-height: 1.5;
+  }
+  .main-header .exam-info strong { color: var(--acc2); }
+
+  /* ---- SECTION HEADERS ---- */
+  .era-header {
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 8.5pt;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 3px;
+    margin-bottom: 4px;
+    letter-spacing: 0.3px;
+  }
+  .era-1200 { background: #7b2d8b; }
+  .era-1450 { background: #1565c0; }
+  .era-1750 { background: #2e7d32; }
+  .era-1900 { background: #b71c1c; }
+  .era-global { background: #4a148c; }
+  .era-vocab  { background: #004d40; }
+  .era-timeline { background: #37474f; }
+  .era-exam   { background: #e65100; }
+
+  /* ---- GRID ---- */
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 6px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 6px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-bottom: 6px; }
+  .grid-2-1 { display: grid; grid-template-columns: 2fr 1fr; gap: 5px; margin-bottom: 6px; }
+  .grid-1-2 { display: grid; grid-template-columns: 1fr 2fr; gap: 5px; margin-bottom: 6px; }
+
+  /* ---- CARD ---- */
+  .card {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 5px 6px;
+    background: white;
+  }
+  .card h3 {
+    font-size: 7.8pt;
+    font-weight: 700;
+    margin-bottom: 3px;
+    padding-bottom: 2px;
+    border-bottom: 1.5px solid currentColor;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+  .card.red   h3 { color: #c62828; border-color: #c62828; }
+  .card.blue  h3 { color: #1565c0; border-color: #1565c0; }
+  .card.green h3 { color: #2e7d32; border-color: #2e7d32; }
+  .card.gold  h3 { color: #e65100; border-color: #e65100; }
+  .card.purple h3{ color: #6a1b9a; border-color: #6a1b9a; }
+  .card.teal  h3 { color: #00695c; border-color: #00695c; }
+  .card.navy  h3 { color: #0d47a1; border-color: #0d47a1; }
+  .card.brown h3 { color: #4e342e; border-color: #4e342e; }
+
+  .card ul { list-style: none; padding: 0; }
+  .card ul li { padding: 1px 0; padding-left: 8px; position: relative; }
+  .card ul li::before { content: '▸'; position: absolute; left: 0; color: #999; font-size: 6pt; top: 1px; }
+
+  /* ---- MINI TABLE ---- */
+  table.mini {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 7.2pt;
+    margin-top: 3px;
+  }
+  table.mini th {
+    background: #eee;
+    padding: 2px 4px;
+    text-align: left;
+    font-weight: 700;
+    border: 1px solid #ccc;
+  }
+  table.mini td {
+    padding: 1.5px 4px;
+    border: 1px solid #ddd;
+    vertical-align: top;
+  }
+  table.mini tr:nth-child(even) td { background: #fafafa; }
+
+  /* ---- VOCAB TERM ---- */
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    margin-bottom: 5px;
+  }
+  .vocab-item {
+    border-left: 3px solid var(--acc2);
+    padding: 2px 5px;
+    background: #fffdf5;
+  }
+  .vocab-item .term { font-weight: 700; font-size: 7.5pt; color: #1a1a2e; }
+  .vocab-item .def  { font-size: 7pt; color: #444; line-height: 1.3; }
+  .vocab-item .ex   { font-size: 6.8pt; color: #888; font-style: italic; }
+
+  /* ---- HIGHLIGHT BOX ---- */
+  .tip-box {
+    border-left: 3px solid var(--acc1);
+    background: #fff5f5;
+    padding: 3px 6px;
+    border-radius: 0 3px 3px 0;
+    margin-top: 3px;
+    font-size: 7pt;
+  }
+  .tip-box.gold { border-color: var(--acc2); background: #fffdf0; }
+  .tip-box.teal { border-color: var(--acc3); background: #f0fffe; }
+  .tip-box strong { font-size: 7pt; }
+
+  /* ---- TIMELINE STRIP ---- */
+  .timeline-row { display: flex; gap: 2px; margin-bottom: 2px; align-items: stretch; }
+  .t-year { background: var(--c1); color: var(--acc2); font-weight: 700; font-size: 7pt; padding: 2px 5px; border-radius: 3px; min-width: 72px; text-align: center; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+  .t-event { background: #f3f4f6; padding: 2px 5px; border-radius: 3px; font-size: 7pt; flex: 1; }
+
+  /* ---- DIVIDER ---- */
+  .divider { height: 1px; background: #e0e0e0; margin: 5px 0; }
+
+  /* ---- SPAN FULL ---- */
+  .span-all { grid-column: 1 / -1; }
+
+  /* ---- EXAM STRATEGY ---- */
+  .strat-box {
+    background: #fff3e0;
+    border: 1.5px solid #e65100;
+    border-radius: 4px;
+    padding: 5px 7px;
+  }
+  .strat-box h3 { color: #e65100; font-size: 8pt; margin-bottom: 3px; text-transform: uppercase; }
+
+  /* ---- PAGE LABEL ---- */
+  .page-label {
+    text-align: right;
+    font-size: 6.5pt;
+    color: #aaa;
+    margin-bottom: 3px;
+  }
+
+  em.key { font-style: normal; font-weight: 700; color: #c62828; }
+
+  .badge {
+    display: inline-block;
+    background: var(--acc1);
+    color: white;
+    font-size: 6pt;
+    padding: 0 4px;
+    border-radius: 2px;
+    vertical-align: middle;
+    margin-right: 2px;
+    font-weight: 700;
+  }
+  .badge.gold { background: #e65100; }
+  .badge.teal { background: #00897b; }
+</style>
+</head>
+<body>
+
+<!-- ===================== PAGE 1 ===================== -->
+<div class="page">
+  <div class="main-header">
+    <div>
+      <h1>AP World History: Modern — Ultimate Cheatsheet</h1>
+      <div class="subtitle">Built from Ms. Spicer's study materials — every vocab term, empire, event, and exam tip in one place</div>
+    </div>
+    <div class="exam-info">
+      <strong>Sec I:</strong> 55 MC (55 min, 40%) + 3 SAQ (40 min, 20%)<br>
+      <strong>Sec II:</strong> DBQ 7 docs (60 min, 25%) + LEQ choose 1 of 3 (40 min, 15%)<br>
+      Total: <strong>3 hr 15 min</strong> · No reference sheet
+    </div>
+  </div>
+
+  <!-- ERA 1 HEADER -->
+  <div class="era-header era-1200">📜 UNIT 1–2: c. 1200–1450 — Global Tapestry & Networks of Exchange</div>
+
+  <div class="grid-4">
+    <!-- STATE FORMATION -->
+    <div class="card blue no-break">
+      <h3>State Formation</h3>
+      <ul>
+        <li><em class="key">Song Dynasty (China):</em> Unified by Neo-Confucianism + bureaucracy (civil-service exams). Innovations: champa rice, Grand Canal, gunpowder, compass, movable type, magnetic compass. <strong>Filial Piety</strong> = respect elders (Confucius)</li>
+        <li><em class="key">Neo-Confucianism:</em> Revived Confucianism blended with Buddhism & Taoism</li>
+        <li><em class="key">Mahayana Buddhism:</em> Follow ideal of "Bodhisattva" (enlightened being) — spread across East Asia</li>
+        <li><em class="key">Dar al-Islam:</em> Muslim regions of the world. After Abbasid decline → Delhi Sultanate (5 Muslim dynasties in India), new Islamic states emerged</li>
+        <li><em class="key">House of Wisdom:</em> Islamic center for humanities & sciences using Persian, Indian, and Greek texts</li>
+        <li><em class="key">Sufism:</em> Islamic mystic worship encouraging direct relationship with God; known for missionary work</li>
+        <li><em class="key">Majapahit Empire:</em> Indonesian empire with Hindu, Buddhist & Muslim influences (SE Asia)</li>
+      </ul>
+    </div>
+
+    <!-- DECENTRALIZED + MONGOLS -->
+    <div class="card purple no-break">
+      <h3>Decentralized States & Mongols</h3>
+      <ul>
+        <li><em class="key">Feudalism (Europe):</em> Vassal (knights) given land by nobles; knights provide protection. Serfs bound to land → serfdom</li>
+        <li><em class="key">Manor System:</em> Lord gives land to serf; serf works it and gives lord food. Self-sufficient economy</li>
+        <li><em class="key">Hausa Kingdoms:</em> Islamic city-states in West Africa; traded salt on Trans-Saharan routes</li>
+        <li><em class="key">Aztecs (Mexica):</em> Tribute empire; chinampas (floating farms); founded 1325</li>
+        <li><em class="key">Incas:</em> Imperial system with governors; MIT'A SYSTEM (labor tax); quipu (record keeping); roads</li>
+        <li><em class="key">Mongols:</em> Nomadic pastoralists. Technology: stirrups, composite bow. Largest contiguous land empire. Created YUAN DYNASTY in China (1279–1368)</li>
+        <li><em class="key">Pax Mongolica:</em> Peace Mongols provided throughout Afro-Eurasia → safe trade, cultural diffusion</li>
+        <li><em class="key">Mongol tolerance:</em> Allowed religions to practice freely; spread plague via Silk Roads</li>
+      </ul>
+    </div>
+
+    <!-- TRADE NETWORKS -->
+    <div class="card teal no-break">
+      <h3>Trade Networks</h3>
+      <table class="mini">
+        <tr><th>Network</th><th>Goods</th><th>Key Feature</th></tr>
+        <tr><td>Silk Roads</td><td>Silk, porcelain, iron, paper, LUXURY goods</td><td>Caravans; caravanserais; oases; paper money; bills of exchange</td></tr>
+        <tr><td>Indian Ocean</td><td>Spices, textiles, gold, BULK goods</td><td>Monsoon winds; dhow ships w/ lateen sail; astrolabe; compass; Chinese junk</td></tr>
+        <tr><td>Trans-Saharan</td><td>Gold, salt, enslaved people</td><td>Camel saddles; caravans; Mali/Ghana</td></tr>
+      </table>
+      <ul style="margin-top:4px">
+        <li><em class="key">Caravanserais:</em> Rest stops along Silk Roads</li>
+        <li><em class="key">Bills of Exchange:</em> Like a check — didn't have to carry coins</li>
+        <li><em class="key">Diasporic Communities:</em> Arab & Persian merchants in E. Africa/India; Chinese in SE Asia → Swahili culture (Bantu + Arabic = cultural syncretism)</li>
+        <li><em class="key">Samarkand:</em> Major multi-cultural trading city on Silk Roads</li>
+        <li><em class="key">Mali:</em> Became wealthy controlling Trans-Saharan trade; Timbuktu = center of learning. <strong>Mansa Musa's hajj (1324)</strong> flooded Cairo with gold</li>
+      </ul>
+    </div>
+
+    <!-- DISEASE & TRAVELERS -->
+    <div class="card red no-break">
+      <h3>Disease, Diffusion & Travelers</h3>
+      <ul>
+        <li><em class="key">Bubonic Plague (Black Death):</em> Started E. Asia 1330 → Europe 1347 via Silk Roads. Killed ~⅓ of Europe → labor shortage → wages rose → serfdom declined → social upheaval. Jews scapegoated in Europe</li>
+        <li><em class="key">Champa Rice:</em> Drought-resistant; spread Vietnam → China → 2 harvests/yr → pop. boom</li>
+        <li><em class="key">Gunpowder:</em> China → Islamic Empires → Europe</li>
+        <li><em class="key">Paper:</em> China → Islamic Empires → Europe (during Crusades)</li>
+        <li><em class="key">Bantu migrations:</em> Spread iron, farming, languages across sub-Saharan Africa. Bananas: SE Asia → Africa. Lemons: SE Asia → Mediterranean</li>
+        <li><strong>Key Travelers:</strong></li>
+        <li><em class="key">Ibn Battuta:</em> N. Africa → W. Africa & Middle East; pilgrimages to Mecca (Trans-Saharan)</li>
+        <li><em class="key">Marco Polo:</em> Europe → China via Silk Roads (merchant, 1271–1295)</li>
+        <li><em class="key">Zheng He:</em> Ming voyages to Indian Ocean, E. Africa, SE Asia, Middle East (1405–1433) — to collect tribute</li>
+      </ul>
+      <div class="tip-box">⚠ Don't confuse Ghana Empire (gold trade) with modern Ghana — different location. Mali succeeded Ghana.</div>
+    </div>
+  </div>
+
+  <!-- VOCAB SECTION -->
+  <div class="era-header era-vocab">📖 VOCAB MASTER LIST — Social, Economic, Cultural, Political (from Ms. Spicer)</div>
+
+  <div class="vocab-grid">
+    <div class="vocab-item"><span class="term">Social</span><span class="def"> Organization of society — gender roles, social hierarchies</span><span class="ex"> Ex: Casta System</span></div>
+    <div class="vocab-item"><span class="term">Demographic</span><span class="def"> Relating to characteristics of populations</span><span class="ex"> Ex: Decline of indigenous pop. in Americas due to disease</span></div>
+    <div class="vocab-item"><span class="term">Diasporic Communities</span><span class="def"> Groups spread out from their original homeland</span><span class="ex"> Ex: Arab merchants in Indian Ocean; Chinese in SE Asia</span></div>
+    <div class="vocab-item"><span class="term">Existing Elites</span><span class="def"> People who already have power, or just gained it</span><span class="ex"> Ex: Russian Boyars</span></div>
+    <div class="vocab-item"><span class="term">Cultural Syncretism</span><span class="def"> Two+ cultures blend to create something new</span><span class="ex"> Ex: Haitian Creole; Swahili (Bantu + Arabic); Santeria</span></div>
+    <div class="vocab-item"><span class="term">Social Darwinism</span><span class="def"> "Survival of the fittest" applied to humans → used to justify imperialism</span></div>
+    <div class="vocab-item"><span class="term">Metropoles</span><span class="def"> A colony's imperial homeland</span><span class="ex"> Ex: South Asian migration to Great Britain</span></div>
+    <div class="vocab-item"><span class="term">Ethnic Enclaves</span><span class="def"> Geographic area with large population of one ethnic group</span><span class="ex"> Ex: Chinatowns, Irish neighborhoods in Boston/NYC</span></div>
+    <div class="vocab-item"><span class="term">Monumental Architecture</span><span class="def"> Large buildings = cultural expression + ruler's wealth/legitimacy</span><span class="ex"> Ex: Taj Mahal; Versailles; Inca Sun Temple</span></div>
+    <div class="vocab-item"><span class="term">Religious Tolerance</span><span class="def"> A state allows religions other than its own</span><span class="ex"> Ex: Akbar (Mughal) removed the jizya tax on non-Muslims</span></div>
+    <div class="vocab-item"><span class="term">Luxury Goods</span><span class="def"> Small, expensive items (Silk Roads specialized in these)</span><span class="ex"> Ex: Silk, porcelain, textiles</span></div>
+    <div class="vocab-item"><span class="term">Bulk Goods</span><span class="def"> Large amounts of a good (Indian Ocean specialized in these)</span><span class="ex"> Ex: Timber, grain, spices</span></div>
+    <div class="vocab-item"><span class="term">Coerced Labor</span><span class="def"> Forced labor</span><span class="ex"> Ex: Chattel Slavery</span></div>
+    <div class="vocab-item"><span class="term">Semicoerced Labor</span><span class="def"> Semi-forced labor</span><span class="ex"> Ex: Indentured Servitude</span></div>
+    <div class="vocab-item"><span class="term">Convict Labor</span><span class="def"> Labor done by prisoners</span><span class="ex"> Ex: Australia (penal colony)</span></div>
+    <div class="vocab-item"><span class="term">Export Economies</span><span class="def"> Country whose economy is mostly based on exporting one good</span><span class="ex"> Ex: Rubber in Congo/Brazil; Guano in Peru</span></div>
+    <div class="vocab-item"><span class="term">Economic Imperialism</span><span class="def"> One country has huge economic influence over another without direct control</span><span class="ex"> Ex: Spheres of Influence in China</span></div>
+    <div class="vocab-item"><span class="term">Transoceanic Interactions</span><span class="def"> Connections across oceans</span><span class="ex"> Ex: Columbian Exchange</span></div>
+  </div>
+
+  <!-- ERA 2 HEADER -->
+  <div class="era-header era-1450">⚓ UNIT 3–4: c. 1450–1750 — Land-Based Empires, Maritime Exploration & Connections</div>
+
+  <div class="grid-4">
+    <div class="card blue no-break">
+      <h3>Land-Based Empires</h3>
+      <table class="mini">
+        <tr><th>Empire</th><th>Key Features</th></tr>
+        <tr><td><strong>Ottoman</strong></td><td>Devshirme system; Janissaries; millet system; Sunni Islam; Suleiman the Magnificent; conquered Constantinople 1453</td></tr>
+        <tr><td><strong>Safavid</strong></td><td>Shia Islam (conflict w/ Ottomans); Isfahan capital; gunpowder empire</td></tr>
+        <tr><td><strong>Mughal</strong></td><td>India; Akbar = tolerance + removed jizya (Din-i-Ilahi); Aurangzeb = persecuted non-Muslims; Taj Mahal; Zamindars collected taxes; Sikhism emerged here</td></tr>
+        <tr><td><strong>Qing (Manchu)</strong></td><td>Overthrew Ming; queue mandate (pigtail); civil service exams; imperial portraits; Manchu racially separate; 1644–1911</td></tr>
+        <tr><td><strong>Tokugawa Japan</strong></td><td>Isolationist (except Dutch); 1603–1867; feared European cultural influence</td></tr>
+        <tr><td><strong>Russian Empire</strong></td><td>Expansion east; serfdom; Romanovs; Peter the Great reduced Boyar power via merit bureaucracy</td></tr>
+        <tr><td><strong>Songhai</strong></td><td>W. Africa; Timbuktu center of Islamic learning; trans-Saharan trade hub</td></tr>
+      </table>
+      <ul style="margin-top:3px">
+        <li><em class="key">Devshirme:</em> Took Christian boys → trained as Janissaries (elite soldiers) or gov't officials</li>
+        <li><em class="key">Millet System:</em> Religious autonomy for non-Muslim groups under Ottomans</li>
+        <li><em class="key">Gunpowder Empires:</em> Ottoman, Safavid, Mughal — all Islamic; firearms → centralized power</li>
+        <li><em class="key">Divine Right:</em> Rulers claim their right to rule comes from God (ex: Louis XIV of France → Versailles)</li>
+        <li><em class="key">Sikhism:</em> Emerged from Mughal-era interaction between Islam (one God) + Hinduism (karma/reincarnation)</li>
+        <li><em class="key">Protestant Reformation:</em> Groups broke from Catholicism → many sects of Christianity in Europe</li>
+      </ul>
+    </div>
+
+    <div class="card green no-break">
+      <h3>Maritime Exploration</h3>
+      <ul>
+        <li><strong>Why Europe explored:</strong> Ottoman middlemen blocked direct trade → sought sea routes; economic competition</li>
+        <li><strong>Key Tech:</strong> Caravel (fast Portuguese ship w/ lateen sail); astrolabe; compass; knowledge of monsoon winds</li>
+        <li><em class="key">Portugal:</em> Prince Henry the Navigator → Dias (1st around Africa) → Vasco da Gama (India, 1498)</li>
+        <li><em class="key">Spain:</em> Columbus (1492, Americas); Magellan (1st circumnavigation). "GOLD, GLORY & GOD"</li>
+        <li><em class="key">Treaty of Tordesillas (1494):</em> Split New World between Spain & Portugal</li>
+        <li><em class="key">Dutch:</em> Henry Hudson → East Coast N. America; VOC (1st joint-stock co.) controlled spice trade</li>
+        <li><em class="key">French:</em> Samuel de Champlain → Quebec (fur trade colony)</li>
+        <li><em class="key">British:</em> John Cabot → N. American coast; 13 Colonies; BEIC</li>
+        <li><em class="key">Zheng He:</em> Ming voyages (1405–33) showed naval power but ended; Ming turned inward → Europe filled vacuum</li>
+        <li><em class="key">Joint-Stock Companies:</em> Investors pool resources; limited liability. BEIC, DEIC</li>
+        <li><em class="key">Mercantilism:</em> Export more than import; colonies supply raw materials; get as much gold/silver as possible</li>
+      </ul>
+      <div class="tip-box teal">⚠ Disease, NOT military might, was the #1 factor in European conquest of the Americas (killed up to 90% of indigenous people)</div>
+    </div>
+
+    <div class="card gold no-break">
+      <h3>Columbian Exchange & Atlantic Trade</h3>
+      <ul>
+        <li><strong>Americas → Europe/Asia:</strong> Potatoes, maize, tomatoes, cacao, tobacco, squash, peppers, rice, okra</li>
+        <li><strong>Europe → Americas:</strong> Smallpox, measles, malaria (via mosquitoes/rats), horses, cattle, pigs, wheat, sugar</li>
+        <li>Potatoes/maize → pop. booms in Europe, China, Africa</li>
+        <li>Disease killed up to 90% of indigenous Americans</li>
+        <li><em class="key">Cash Crops:</em> Sugar, tobacco, cotton, rice → grown on plantations in Americas by coerced labor</li>
+        <li><em class="key">Triangle Trade:</em> Europe (manufactured goods) → Africa (enslaved people) → Americas (raw materials) → Europe</li>
+        <li><em class="key">Middle Passage:</em> ~10–12M Africans transported; millions died; demand driven by sugar plantations</li>
+        <li><strong>Silver:</strong> Global flow of silver (esp. from Potosí, Peru) used to purchase Asian goods. China required payment in silver</li>
+        <li><em class="key">Casta System (Spanish Americas):</em> Peninsulares → Criollos → Mestizos → Mulattos → Indigenous → Enslaved. Race-based hierarchy</li>
+        <li><em class="key">Encomienda:</em> Spanish conquistador given land + indigenous laborers; expected to Christianize them. ≠ slavery (forced tribute, legally distinct)</li>
+        <li><em class="key">Hacienda:</em> Large private plantation; indigenous worked but kept in debt</li>
+        <li><em class="key">Mit'a (Colonial):</em> Spanish adapted Inca labor draft → forced indigenous to work in mines (Potosí)</li>
+      </ul>
+    </div>
+
+    <div class="card red no-break">
+      <h3>Resistance, Culture & Social Change</h3>
+      <ul>
+        <li><em class="key">Maroon Communities:</em> Escaped enslaved communities (African + indigenous). Brazil = QUILOMBOS</li>
+        <li><em class="key">Black Seminoles:</em> Escaped enslaved people allied with Seminole Indians in Spanish Florida</li>
+        <li><em class="key">St. John's Rebellion:</em> Enslaved people took control of Danish West Indies island for 6+ months</li>
+        <li><em class="key">Queen Nzinga:</em> Ruler of Ndongo/Matamba (Angola) fought Portuguese 30 years; allied with Dutch; guerilla attacks</li>
+        <li><em class="key">Pueblo Revolt:</em> Indigenous Pueblo people drove Spanish out for 12 years — caused by religious persecution, drought, violence</li>
+        <li><em class="key">Santeria:</em> Afro-Caribbean religion in Cuba = African religions + Spanish Christianity (enslaved hid their gods as Catholic saints)</li>
+        <li><em class="key">Haitian Kreyòl (Creole):</em> Language = West African languages + French (spoken in Saint-Domingue/Haiti)</li>
+        <li><em class="key">Voudun (Vodou):</em> Haitian religion = West African + French Catholicism</li>
+        <li><strong>Impact on W. Africa:</strong> Slave trade removed many males → women took on roles traditionally held by men (agriculture, military, leadership)</li>
+        <li><em class="key">Mughal Akbar:</em> Studied diverse religions, removed jizya tax, practiced religious tolerance → Din-i-Ilahi</li>
+        <li><em class="key">Mughal Aurangzeb:</em> Only Muslims in gov't; persecuted Sikhs → conflict between Sikh states & Mughals</li>
+        <li><em class="key">Spanish Inquisition (1492):</em> Jews and Muslims forced to leave Spain or convert; torture used on suspected "heretics"</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== PAGE 2 ===================== -->
+<div class="page">
+  <div class="page-label">AP World History Cheatsheet — Page 2 of 3</div>
+
+  <!-- ERA 3 HEADER -->
+  <div class="era-header era-1750">🏭 UNIT 5–6: c. 1750–1900 — Revolutions, Industrialization & Imperialism</div>
+
+  <div class="grid-4">
+    <div class="card green no-break">
+      <h3>Enlightenment & Revolutions</h3>
+      <ul>
+        <li><em class="key">John Locke:</em> Natural rights — born with rights that can't be taken away</li>
+        <li><em class="key">Rousseau:</em> Social contract — people give up some freedom; gov't protects them</li>
+        <li><em class="key">Montesquieu:</em> Separation of powers into 3 branches</li>
+        <li><em class="key">Mary Wollstonecraft:</em> "A Vindication of the Rights of Women"</li>
+        <li><em class="key">Olympe de Gouges:</em> "Declaration of the Rights of Women and the Female Citizen"</li>
+        <li><em class="key">Seneca Falls (1848):</em> Organized by Elizabeth Cady Stanton & Lucretia Mott — women's suffrage</li>
+      </ul>
+      <table class="mini" style="margin-top:3px">
+        <tr><th>Revolution</th><th>Cause</th><th>Outcome</th></tr>
+        <tr><td>American (1775–1783)</td><td>No taxation without representation</td><td>Republic; Constitution; inspired others</td></tr>
+        <tr><td>French (1789–1799)</td><td>Inequality, debt, food shortage; Third Estate revolted against Louis XVI</td><td>End of monarchy; Reign of Terror; Napoleon</td></tr>
+        <tr><td>Haitian (1791–1804)</td><td>Slavery + inequality on Saint-Domingue</td><td>1st Black republic; only successful slave revolt → independent nation</td></tr>
+        <tr><td>Latin American (1810s–1820s)</td><td>Creole discontent with Spanish colonial rule</td><td>Independence from Spain; Simón Bolívar, José de San Martín</td></tr>
+      </table>
+      <ul style="margin-top:3px">
+        <li><em class="key">Toussaint L'Ouverture:</em> Led Haitian Revolution</li>
+        <li><em class="key">Nationalism:</em> German Unification (Otto von Bismarck, "blood and iron"); Italian Unification</li>
+        <li><em class="key">Declaration of the Rights of Man (France):</em> Described natural rights of citizens</li>
+        <li><em class="key">Bolívar's "Letter from Jamaica":</em> Explains why Latin America must break from Spain</li>
+      </ul>
+      <div class="tip-box">⚠ Haitian Rev. = ONLY successful slave revolt → independent nation. Always include in comparisons!</div>
+    </div>
+
+    <div class="card purple no-break">
+      <h3>Industrial Revolution</h3>
+      <ul>
+        <li><strong>Started:</strong> Britain ~1760s; spread → Belgium, Germany, US, Russia, Japan (Meiji)</li>
+        <li><strong>Causes:</strong> Access to waterways/coal/iron/timber; urbanization; Enclosure Act (forced people to cities); capital from mercantilism; access to colonial raw materials</li>
+        <li><em class="key">Factory System:</em> Workers make goods in factories; specialization of labor (each person has one job)</li>
+        <li><em class="key">Steam Engine:</em> Used fossil fuels (coal) → powered factories, railroads, steamships</li>
+        <li><em class="key">2nd Industrial Revolution:</em> Steel, chemicals, electricity (late 19th century)</li>
+        <li><em class="key">Railroads, Steamships, Telegraph:</em> Led to imperialism, trade, and migration</li>
+        <li><em class="key">Adam Smith / Laissez-Faire:</em> No government in business; free markets</li>
+        <li><em class="key">Karl Marx:</em> Proletariat (workers) should overthrow bourgeoisie (owners). Socialism → Communism</li>
+        <li><em class="key">Unions:</em> Workers bargain for better conditions; also gov't investigations (Sadler Committee), child labor laws</li>
+        <li><em class="key">Cult of Domesticity:</em> Middle-class women limited to household/child-rearing roles</li>
+        <li><strong>New Social Classes:</strong> Industrial bourgeoisie (factory owners) + proletariat (workers)</li>
+        <li><em class="key">HSBC:</em> British bank started from opium trade with China</li>
+        <li><em class="key">Muhammad Ali (Egypt):</em> State-sponsored cotton textile industry to compete with Europeans</li>
+        <li><em class="key">Meiji Restoration (Japan, 1868):</em> Ended feudalism; built railroads; conscript army; constitution (1889); state-sponsored industrialization → ONLY non-Western state to industrialize AND become imperialist</li>
+        <li><em class="key">Tanzimat Reforms (Ottoman, 1839–1876):</em> Modernize gov't based on European ideas</li>
+        <li><em class="key">Self-Strengthening Movement (Qing):</em> After Opium Wars → adopt Western military/industrial tech. FAILED → Boxer Rebellion → dynasty fell 1911</li>
+      </ul>
+    </div>
+
+    <div class="card gold no-break">
+      <h3>Imperialism</h3>
+      <ul>
+        <li><strong>Rationales:</strong> Social Darwinism; "civilizing mission" / "White Man's Burden"; nationalism; raw materials & markets; Christian missionary work</li>
+        <li><em class="key">Berlin Conference (1884–85):</em> Europeans divided Africa without African input. "Scramble for Africa" → nearly all of Africa colonized by 1914</li>
+        <li><em class="key">Economic Imperialism:</em> Economic control without direct political control</li>
+        <li><em class="key">Opium Wars (1839–1842, 1856–1860):</em> Britain forced opium on China; China destroyed British opium → war → Britain won → Unequal Treaties → extraterritoriality, spheres of influence in China</li>
+        <li><em class="key">Spheres of Influence:</em> Area where a foreign country has economic/political control (in China)</li>
+        <li><em class="key">Taiping Rebellion (1850–64):</em> ~20M dead; weakened Qing dynasty</li>
+        <li><em class="key">Boxer Rebellion (1899):</em> Chinese nationalists against foreigners; failed → Qing fell 1911</li>
+      </ul>
+      <table class="mini" style="margin-top:3px">
+        <tr><th>Power</th><th>Territories</th></tr>
+        <tr><td>Britain</td><td>India, Egypt, S. Africa, Australia, New Zealand, parts of W. Africa</td></tr>
+        <tr><td>France</td><td>W. Africa, Indochina, Algeria (forced assimilation)</td></tr>
+        <tr><td>Belgium</td><td>Congo (forced rubber labor)</td></tr>
+        <tr><td>Japan</td><td>Korea, Taiwan, Manchuria (Meiji model)</td></tr>
+        <tr><td>United States</td><td>Philippines, Hawaii, Panama, Puerto Rico</td></tr>
+        <tr><td>Russia</td><td>Central Asia, Siberia (under Catherine/Peter the Great)</td></tr>
+      </table>
+      <ul style="margin-top:3px">
+        <li><em class="key">Resistance: 1857 Sepoy Rebellion (India):</em> Against BEIC control/westernization → led to British Raj</li>
+        <li><em class="key">Xhosa Cattle-Killing:</em> Prophecy to kill cattle to get ancestors to fight British → led to famine</li>
+        <li><em class="key">Zulu Kingdom:</em> Powerful military in S. Africa; eventually defeated by British</li>
+        <li><em class="key">Export economies:</em> Rubber (Congo/Amazon), guano (Peru/Chile), diamonds (S. Africa), cotton (Egypt), palm oil (W. Africa)</li>
+      </ul>
+      <div class="tip-box gold">⚠ Japan was BOTH imperialized (Perry, 1853) AND became an imperialist (Korea, Taiwan). Know the Meiji pivot!</div>
+    </div>
+
+    <div class="card teal no-break">
+      <h3>Migration & Social Change</h3>
+      <ul>
+        <li><em class="key">Causes of Migration:</em> Search for work; escape famine/poverty; coerced/semicoerced labor</li>
+        <li><em class="key">Irish Potato Famine:</em> Irish migrated to US in large numbers → ethnic enclaves in Boston, NYC</li>
+        <li><em class="key">Chinese "Coolie" Labor:</em> After Opium Wars pushed Chinese out + abolition of slave trade → Chinese signed contracts to work in Latin America (often in guano fields); Chinese Exclusion Act (US, 1882)</li>
+        <li><em class="key">Indian Indentured Servants:</em> Signed contracts to work in British colonies (Caribbean, S. Africa, SE Asia) after abolition of slave trade</li>
+        <li><em class="key">Italian Ethnic Enclaves:</em> Americas, especially Argentina and US East Coast</li>
+        <li><em class="key">White Australia Policy:</em> Prevented non-European (especially Asian) immigration to Australia</li>
+        <li><strong>Effect of Migration:</strong> Mostly male migrants → women took on new roles in home societies. Ethnic enclaves transplanted culture globally</li>
+      </ul>
+      <div class="divider"></div>
+      <h3 style="font-size:7.8pt; font-weight:700; color:#00695c; text-transform:uppercase; margin-bottom:3px;">Abolition Timeline</h3>
+      <ul>
+        <li>1807: Britain ends slave trade</li>
+        <li>1833: Britain abolishes slavery in colonies</li>
+        <li>1861: Russia abolishes serfdom</li>
+        <li>1865: US abolishes slavery (13th Amendment)</li>
+        <li>1888: Brazil abolishes slavery (last in Americas)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- MORE VOCAB -->
+  <div class="era-header era-vocab">📖 ECONOMIC & POLITICAL VOCAB CONTINUED</div>
+  <div class="vocab-grid">
+    <div class="vocab-item"><span class="term">Serfdom</span><span class="def"> Serfs attached to land; pay taxes/rent to lord; cannot leave</span><span class="ex"> Ex: Medieval Europe, Russia</span></div>
+    <div class="vocab-item"><span class="term">Manorialism</span><span class="def"> Economy of Medieval Europe; lord got land from king; made self-sufficient manor</span></div>
+    <div class="vocab-item"><span class="term">Chattel Slavery</span><span class="def"> Person treated as property; children enslaved too; hereditary</span><span class="ex"> Ex: Africans in the Americas</span></div>
+    <div class="vocab-item"><span class="term">Indentured Servitude</span><span class="def"> Contract: work without pay X years in exchange for passage, food, shelter</span><span class="ex"> Ex: Europeans to N. America 1600s; Chinese/Indians in 1800s</span></div>
+    <div class="vocab-item"><span class="term">Plantation Economy</span><span class="def"> Economy based on mass production of cash crops using coerced labor</span><span class="ex"> Ex: Sugar, tobacco, cotton in Americas</span></div>
+    <div class="vocab-item"><span class="term">Charter Companies</span><span class="def"> Gov't grants a business monopoly to control trade in a specific area</span><span class="ex"> Ex: BEIC, DEIC</span></div>
+    <div class="vocab-item"><span class="term">Limited Liability</span><span class="def"> Investors not at risk if company fails</span><span class="ex"> Ex: BEIC, DEIC (joint-stock companies)</span></div>
+    <div class="vocab-item"><span class="term">Laissez-Faire</span><span class="def"> No government interference in economy</span><span class="ex"> Ex: Britain under Thatcher; Reagan's US</span></div>
+    <div class="vocab-item"><span class="term">Industrial Capitalism</span><span class="def"> Factory system with limited government regulation</span><span class="ex"> Ex: Great Britain</span></div>
+    <div class="vocab-item"><span class="term">Communism</span><span class="def"> Common/state ownership of means of production</span><span class="ex"> Ex: USSR, Communist China</span></div>
+    <div class="vocab-item"><span class="term">Socialism</span><span class="def"> Means of production controlled by gov't; distributed fairly</span><span class="ex"> Ex: Arab Socialism under Nasser in Egypt</span></div>
+    <div class="vocab-item"><span class="term">Marxism</span><span class="def"> Marx's communism: proletariat overthrow bourgeoisie to reach communism</span><span class="ex"> Ex: Ho Chi Minh (Vietnam)</span></div>
+    <div class="vocab-item"><span class="term">Bureaucracy</span><span class="def"> Gov't managed by groups of administrators</span><span class="ex"> Ex: Civil service system; Ottoman Empire</span></div>
+    <div class="vocab-item"><span class="term">Tributary System</span><span class="def"> Weaker nation gives tribute (gifts/money) to superior to maintain peace</span><span class="ex"> Ex: Zheng He collecting tribute; Aztecs receiving tribute</span></div>
+    <div class="vocab-item"><span class="term">Devshirme</span><span class="def"> Ottoman system: Christian boys taken, trained as Janissaries or gov't officials</span></div>
+    <div class="vocab-item"><span class="term">Janissaries</span><span class="def"> Elite Ottoman military units; from devshirme system</span></div>
+    <div class="vocab-item"><span class="term">Legitimize</span><span class="def"> Justify an empire's rule over people</span><span class="ex"> Ex: Taj Mahal (Mughal), Versailles (France), Mandate of Heaven (China)</span></div>
+    <div class="vocab-item"><span class="term">Isolationist</span><span class="def"> Isolating a country from others</span><span class="ex"> Ex: China after Ming; Japan under Tokugawa (except Dutch)</span></div>
+    <div class="vocab-item"><span class="term">Nationalism</span><span class="def"> Promoting interest of one's nation; one group = one nation</span><span class="ex"> Ex: German/Italian Unification; Chinese Nationalism</span></div>
+    <div class="vocab-item"><span class="term">Absolutism</span><span class="def"> Monarch has complete control</span><span class="ex"> Ex: Louis XVI of France; Louis XIV at Versailles</span></div>
+    <div class="vocab-item"><span class="term">Totalitarianism</span><span class="def"> Gov't requires total control; no opposition allowed</span><span class="ex"> Ex: Hitler, Stalin</span></div>
+    <div class="vocab-item"><span class="term">Fascism</span><span class="def"> Ultra-nationalistic, militaristic gov't; individual rights suppressed for the state</span><span class="ex"> Ex: Hitler (Germany), Mussolini (Italy)</span></div>
+    <div class="vocab-item"><span class="term">Genocide</span><span class="def"> Systematic killing of a group with intent to destroy it</span><span class="ex"> Ex: Holocaust, Armenian Genocide, Rwanda, Holodomor, Cambodia, Bosnia</span></div>
+    <div class="vocab-item"><span class="term">Non-Aligned Movement</span><span class="def"> Did not support US or USSR in Cold War</span><span class="ex"> Ex: Ghana (Nkrumah), India (Nehru), Egypt (Nasser), Indonesia (Sukarno)</span></div>
+    <div class="vocab-item"><span class="term">Proxy Wars</span><span class="def"> US & USSR support opposite sides but don't fight directly</span><span class="ex"> Ex: Korean War, Vietnam War, Angolan Civil War, Nicaraguan Contras</span></div>
+    <div class="vocab-item"><span class="term">Transnational Business</span><span class="def"> Company with bases all around the world</span><span class="ex"> Ex: HSBC; Unilever (England/Netherlands)</span></div>
+    <div class="vocab-item"><span class="term">Globalization</span><span class="def"> Increase in movement and exchanges across the world</span><span class="ex"> Ex: WTO, NAFTA</span></div>
+    <div class="vocab-item"><span class="term">Regional Trade Agreement</span><span class="def"> Treaty encouraging free movement of goods between states</span><span class="ex"> Ex: NAFTA, EU, ASEAN</span></div>
+    <div class="vocab-item"><span class="term">Multinational Corporations</span><span class="def"> Company with one central business that spreads worldwide</span><span class="ex"> Ex: Coca-Cola, Toyota, Nestle, Nissan</span></div>
+    <div class="vocab-item"><span class="term">Knowledge Economy</span><span class="def"> Economy based on workers' knowledge of science/technology</span><span class="ex"> Ex: Japan, Silicon Valley (US)</span></div>
+    <div class="vocab-item"><span class="term">Economic Liberalization</span><span class="def"> Lessening gov't involvement in economy to promote private interests</span><span class="ex"> Ex: Deng Xiaoping (China)</span></div>
+    <div class="vocab-item"><span class="term">Online Commerce</span><span class="def"> Electronically buying goods</span><span class="ex"> Ex: Alibaba (China), eBay (US)</span></div>
+  </div>
+</div>
+
+<!-- ===================== PAGE 3 ===================== -->
+<div class="page">
+  <div class="page-label">AP World History Cheatsheet — Page 3 of 3</div>
+
+  <!-- ERA 4 HEADER -->
+  <div class="era-header era-1900">💥 UNIT 7–9: c. 1900–Present — Global Conflict, Cold War, Decolonization & Globalization</div>
+
+  <div class="grid-4">
+    <div class="card red no-break">
+      <h3>WWI & WWII</h3>
+      <ul>
+        <li><strong>WWI Causes (MANIA):</strong> Militarism, Alliances (Triple Alliance vs. Triple Entente), Nationalism, Imperialism, Assassination (Archduke Franz Ferdinand of Austria-Hungary by Serbian nationalist)</li>
+        <li>WWI = 1st Total War: chemical warfare, trench warfare, tanks, machine guns; women in munitions factories</li>
+        <li><em class="key">Armenian Genocide:</em> Systematic killing/deportation of Armenians by Ottoman Turks during WWI</li>
+        <li><em class="key">Treaty of Versailles:</em> Punished Germany → reparations, hyperinflation, land loss → rise of fascism</li>
+        <li><em class="key">Great Depression (1929):</em> US stock market crash → global downturn → gov't intervention</li>
+        <li><em class="key">New Deal (FDR):</em> US regulated economy — relief, recovery, reform</li>
+        <li><em class="key">Five Year Plans (Stalin):</em> Rapid industrialization + collectivization of land in USSR; purges; gulags</li>
+        <li><em class="key">Holodomor:</em> Stalin's forced famine in Ukraine to crush nationalism; rejected outside aid</li>
+        <li><strong>WWII Causes:</strong> Treaty of Versailles; Great Depression; rise of Hitler (fascism/totalitarianism); Japanese imperialism (invaded Manchuria 1931, China 1937); appeasement by Allies; Germany invades Poland (1939)</li>
+        <li><em class="key">Holocaust:</em> Systematic state-sponsored murder of 6M Jews + other groups by Nazi regime</li>
+        <li><em class="key">Atomic Bomb:</em> US dropped on Hiroshima & Nagasaki → ended war with Japan</li>
+        <li><em class="key">Firebombing:</em> US firebombed Japan to force surrender</li>
+        <li><strong>Japan's Greater East Asia Co-Prosperity Sphere:</strong> Pan-Asianism empire; invaded Manchuria → "Manchukuo"</li>
+        <li><em class="key">Other Genocides:</em> Cambodia (Khmer Rouge/Pol Pot — killing fields, targeted intellectuals); Rwanda 1994 (Hutu vs. Tutsi, ~800K killed); Bosnian Genocide (Serbs killed Bosnian Muslims after Yugoslavia fell)</li>
+      </ul>
+    </div>
+
+    <div class="card navy no-break">
+      <h3>Cold War (1947–1991)</h3>
+      <ul>
+        <li>US (capitalism/democracy) vs. USSR (communism/authoritarian) — ideological conflict, no direct combat</li>
+        <li><em class="key">NATO:</em> US + Western Europe military alliance</li>
+        <li><em class="key">Warsaw Pact:</em> USSR + Eastern Europe military alliance</li>
+        <li><em class="key">Truman Doctrine (1947):</em> US will support nations resisting communist takeover</li>
+        <li><em class="key">Marshall Plan (1948):</em> US aid to rebuild Western Europe</li>
+        <li><em class="key">Non-Aligned Movement:</em> Refused to pick sides — Nehru (India), Nkrumah (Ghana), Nasser (Egypt), Sukarno (Indonesia)</li>
+        <li><strong>Proxy Wars (US/USSR fight indirectly):</strong></li>
+        <li><em class="key">Korean War (1950–53):</em> USSR → N. Korea (communist); US → S. Korea (capitalist) → divided at 38th parallel</li>
+        <li><em class="key">Vietnam War:</em> USSR + China → N. Vietnam (communist, Ho Chi Minh); US → S. Vietnam</li>
+        <li><em class="key">Angolan Civil War:</em> USSR/Cuba → MPLA; US/S. Africa → UNITA</li>
+        <li><em class="key">Nicaraguan Contras:</em> USSR → Sandinistas (socialist); US → Contras (right-wing)</li>
+        <li><em class="key">Cuban Missile Crisis (1962):</em> USSR put missiles in Cuba; US blockade; 13-day standoff; closest to nuclear war</li>
+        <li><em class="key">Communist China (1949):</em> Mao Zedong (CCP) defeated Nationalists; Great Leap Forward (collectivization → famine); Cultural Revolution (forced communism, sent opponents to camps)</li>
+        <li><em class="key">Deng Xiaoping (post-1978):</em> "Four Modernizations"; economic liberalization; let private corps set up factories in China; Tiananmen Square protest (1989) → crushed</li>
+        <li><strong>End of Cold War:</strong> USSR: stagnant economy, failed Afghanistan invasion, Gorbachev reforms (GLASNOST = openness, PERESTROIKA = restructuring) → Berlin Wall falls 1989 → USSR dissolves 1991</li>
+        <li><em class="key">Al-Qaeda:</em> Extremist Muslim terrorist group; rose during Soviet-Afghan War; anti-US sentiment → 9/11 (2001)</li>
+      </ul>
+    </div>
+
+    <div class="card green no-break">
+      <h3>Decolonization</h3>
+      <ul>
+        <li><em class="key">Negotiated Independence:</em></li>
+        <li><strong>India (1947):</strong> Gandhi's non-violent civil disobedience (Salt March; homespun cloth); Indian National Congress → British left. PARTITION: Hindu India + Muslim Pakistan → mass migration + violence</li>
+        <li><strong>Ghana (1957):</strong> Kwame Nkrumah led independence from Britain (1st sub-Saharan African nation)</li>
+        <li><em class="key">Armed Struggle:</em></li>
+        <li><strong>Algeria:</strong> Guerilla tactics against France → French voted to grant independence</li>
+        <li><strong>Vietnam from France:</strong> Ho Chi Minh declared independence after WWII; France fought back (First Indochina War); Vietnamese won; Vietnam divided</li>
+        <li><em class="key">Muslim League (India):</em> Fought for Muslim rights under British Raj → Pakistan created at independence</li>
+        <li><em class="key">Israel (1948):</em> Sykes-Picot Agreement + Mandate System + Zionism + Balfour Declaration + Holocaust → Britain gave UN task to partition Palestine → Israel created → Arab-Israeli conflict; Palestinians displaced</li>
+        <li><em class="key">Egypt under Nasser:</em> Nationalized Suez Canal; Arab Socialism (nationalized British/French businesses); land redistribution; opposed Western control</li>
+        <li><em class="key">Indian National Congress:</em> Anti-colonial org; Gandhi; eventually fought British Raj</li>
+        <li><em class="key">Migration to Metropoles:</em> South Asians → Great Britain; Algerians → France (after independence, continued economic ties)</li>
+        <li><em class="key">End of Apartheid (S. Africa):</em> ANC (Mandela) negotiated with gov't → Mandela released after 27 yrs → 1st open election → Mandela elected president</li>
+      </ul>
+      <div class="tip-box teal">⚠ Decolonization ≠ freedom from problems. New states faced ethnic conflict, arbitrary borders drawn by colonizers, and neocolonialism.</div>
+    </div>
+
+    <div class="card brown no-break">
+      <h3>Globalization & Technology</h3>
+      <ul>
+        <li><em class="key">Green Revolution:</em> High-yield crop varieties + new agricultural machines + pesticides → fed growing world population</li>
+        <li><em class="key">GMOs:</em> Genetically modified organisms — resistant to disease/pests; higher nutrition</li>
+        <li><em class="key">New Communications:</em> Radio, cellular, internet → reduced geographic distance</li>
+        <li><em class="key">New Transport:</em> Air travel, shipping containers → global trade</li>
+        <li><em class="key">Birth Control:</em> Gave women control over fertility → declining birth rates globally</li>
+        <li><strong>Medical advances:</strong> Vaccines, antibiotics → longer lives. But diseases of poverty persist: malaria, TB, cholera</li>
+        <li><em class="key">1918 Flu Pandemic:</em> Spread due to WWI → millions dead</li>
+        <li><em class="key">HIV/AIDS:</em> Spreads through blood/sex/mother to child; AIDS develops; treated with antiretrovirals</li>
+        <li><em class="key">Climate Change:</em> Fossil fuels → greenhouse gases → global warming; deforestation, desertification</li>
+        <li><em class="key">Kyoto Protocol / Paris Agreement:</em> Global efforts to reduce emissions</li>
+        <li><em class="key">WTO (1995):</em> 164 countries; reduces/eliminates tariffs on goods</li>
+        <li><em class="key">NAFTA (1993):</em> Free trade between US, Canada, Mexico</li>
+        <li><em class="key">UN (1945):</em> Created after WWII to maintain peace; Universal Declaration of Human Rights</li>
+        <li><em class="key">Reagan (US) / Thatcher (Britain):</em> Less gov't regulation; privatization; free-market</li>
+        <li><strong>Industrial production shifted:</strong> Asia (Bangladesh = textiles; Vietnam = electronics) and Latin America (Honduras = textiles; Mexico = automotive)</li>
+        <li><em class="key">Bollywood:</em> Indian film industry spread globally</li>
+        <li><em class="key">Reggae / Bob Marley:</em> Jamaica → global spread</li>
+        <li><em class="key">Chinese Weibo:</em> State-monitored social media created after Twitter/Facebook blocked</li>
+        <li><em class="key">Anti-globalization:</em> Anti-World Bank protests; religious fundamentalism; ethnic nationalism; local vs. global identity</li>
+        <li><em class="key">Mexico Revolution (1910–20):</em> Lower class challenged encomienda system + dictator; wanted land reform</li>
+        <li><em class="key">Lazaro Cardenas (Mexico, 1934–40):</em> Nationalized oil industry (Pemex); land redistribution (promise of Mexican Revolution)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="era-header era-timeline">📅 TIMELINE OF KEY EVENTS (from Ms. Spicer's Timeline)</div>
+  <div class="grid-2">
+    <div>
+      <div class="timeline-row"><div class="t-year">1200–1450</div><div class="t-event">1211 Rise of Mongols · 1271–95 Marco Polo · 1279–1368 Yuan Dynasty (Mongols in China) · 1289 Rise of Ottomans · 1320s–69 Ibn Battuta · 1325 Aztec founding · 1330 Bubonic Plague starts in China · 1347 Plague hits Europe · 1368–1644 Ming Dynasty · 1405–33 Zheng He · 1441 Portuguese slave trade begins</div></div>
+      <div class="timeline-row"><div class="t-year">1450–1750</div><div class="t-event">1492 Reconquista + Columbus · 1494 Treaty of Tordesillas · 1497–98 Vasco da Gama to India · 1517 Protestant Reformation · 1519–21 Spanish conquer Aztecs · 1526–1858 Mughal Dynasty · 1532–40 Spanish conquer Incas · 1603–1867 Tokugawa Shogunate · 1643–1715 Louis XIV (Versailles) · 1644–1911 Qing Dynasty</div></div>
+      <div class="timeline-row"><div class="t-year">1750–1900 (I)</div><div class="t-event">1750s Industrial Revolution (Britain) · 1775–83 American Revolution · 1788 Britain takes Australia · 1789–99 French Revolution · 1791–1804 Haitian Revolution · 1799–1814 Napoleon · 1807 Britain ends slave trade · 1810–25 Latin American independence · 1839–42 First Opium War · 1839–76 Tanzimat Reforms</div></div>
+    </div>
+    <div>
+      <div class="timeline-row"><div class="t-year">1750–1900 (II)</div><div class="t-event">1848 Communist Manifesto · 1850–64 Taiping Rebellion · 1854 Perry arrives Japan · 1857 Sepoy Rebellion · 1861 Russia abolishes serfdom · 1865 US abolishes slavery · 1868 Meiji Restoration · 1869 Suez Canal opens · 1870 Italian unification · 1871 German unification · 1884–85 Berlin Conference · 1888 Brazil abolishes slavery</div></div>
+      <div class="timeline-row"><div class="t-year">1900–1950</div><div class="t-event">1904–05 Russo-Japanese War · 1910–20 Mexican Revolution · 1911–12 Fall of Qing Dynasty · 1914–18 WWI · 1917 Russian Bolshevik Revolution · 1918–20 Influenza Pandemic · 1919 Treaty of Versailles · 1923 Fall of Ottoman Empire · 1928–32 Stalin's 1st Five Year Plan · 1929 Great Depression · 1933 Hitler rises · 1939–45 WWII · 1945 Atomic bombs; UN created · 1947 Truman Doctrine; India Partition · 1948 Marshall Plan; Israel; UN Human Rights Declaration · 1949 People's Republic of China</div></div>
+      <div class="timeline-row"><div class="t-year">1950–2001</div><div class="t-event">1950–53 Korean War · 1954 Vietnam divided · 1955 Warsaw Pact · 1957 Ghana independence · 1958–61 Great Leap Forward · 1959 Cuban Revolution · 1961 Berlin Wall · 1962 Cuban Missile Crisis · 1972 Détente · 1975 Fall of S. Vietnam · 1979 Iranian Revolution · 1989 Berlin Wall falls; Tiananmen · 1990 German reunification · 1991 USSR falls / Cold War ends · 1993 NAFTA · 1995 WTO · 2001 9/11 Al-Qaeda attacks US</div></div>
+    </div>
+  </div>
+
+  <!-- STATES TIMELINE TABLE -->
+  <div class="era-header era-timeline" style="margin-top:4px">🗺 STATES & REGIONS BY TIME PERIOD</div>
+  <table class="mini" style="margin-bottom:5px">
+    <tr><th>Region</th><th>1200–1450</th><th>1450–1750</th><th>1750–1900</th><th>1900–Present</th></tr>
+    <tr><td><strong>Americas</strong></td><td>Cahokia (N.A.); Mayas, Aztecs (C.A.); Incas (S.A.)</td><td>N.A.: Dutch, Britain, France. C. & S.A.: Spain</td><td>N.A.: United States. C. & S.A.: Independence movements</td><td>N.A.: United States. C. & S.A.: Independent nations</td></tr>
+    <tr><td><strong>Europe</strong></td><td>Feudal states</td><td>Portugal, Spain, Britain</td><td>Austria-Hungary, Great Britain, Germany</td><td>Great Britain, Germany, USSR</td></tr>
+    <tr><td><strong>Africa</strong></td><td>N: Mamluk. W: Mali, Hausa. E: Great Zimbabwe</td><td>W: Portuguese trading posts. E: Omani</td><td>N: France/Ottomans. W & E: Britain, Germany</td><td>Decolonization after WWII</td></tr>
+    <tr><td><strong>Asia</strong></td><td>S: Delhi Sultanate. SE: Angkor, Srivijaya. E: Song, Yuan (Mongols)</td><td>S: Mughal + Portuguese. E: Ming → Qing. Mid East: Ottoman, Safavid</td><td>S: British East India Co. → Britain. E: Qing. Mid East: Ottoman</td><td>S: Britain → Indian Partition. E: Republic/Communist China. Mid East: Ottoman → European colonization → Decolonization</td></tr>
+  </table>
+
+  <!-- EXAM STRATEGY -->
+  <div class="era-header era-exam">🎯 EXAM STRATEGY (DBQ · LEQ · SAQ · MC)</div>
+  <div class="grid-4">
+    <div class="strat-box no-break">
+      <h3>DBQ (25%) — 60 min</h3>
+      <ul>
+        <li><strong>15 min:</strong> Read all 7 docs; group by theme; note HAPP for each; draft thesis; plan outside evidence</li>
+        <li><strong>Thesis (1pt):</strong> Makes a historically defensible claim beyond restating prompt</li>
+        <li><strong>Contextualization (1pt):</strong> Broader historical context BEFORE or around the topic</li>
+        <li><strong>Evidence from docs:</strong> Use 3 docs = 1pt; use 6+ docs = 2pts</li>
+        <li><strong>Sourcing/HAPP (1pt):</strong> Do for 3+ docs</li>
+        <li><strong>Outside Evidence (1pt):</strong> 1 specific fact NOT in the docs</li>
+        <li><strong>Complexity (1pt):</strong> Explain nuance, contradictions, connections across periods</li>
+        <li><span class="badge">HAPP</span> Historical situation · Audience · Purpose · Point of View</li>
+      </ul>
+    </div>
+    <div class="strat-box no-break">
+      <h3>LEQ (15%) — 40 min</h3>
+      <ul>
+        <li>Choose 1 of 3 prompts</li>
+        <li><strong>Thesis (1pt):</strong> Defensible claim; makes an argument</li>
+        <li><strong>Context (1pt):</strong> Broader situation before/around topic</li>
+        <li><strong>Evidence (2pts):</strong> 1 specific example = 1pt; 2+ with explanation = 2pts</li>
+        <li><strong>Analysis (1pt):</strong> Use historical reasoning skill (causation, comparison, continuity/change)</li>
+        <li><strong>Complexity (1pt):</strong> Corroboration, contradiction, nuance</li>
+        <li><span class="badge gold">TIP</span> Link Enlightenment IDEAS → specific REVOLUTIONS → OUTCOMES. The chain earns points.</li>
+        <li><span class="badge gold">TIP</span> Compare labor systems across regions — highlight how economic needs shaped coercion type</li>
+      </ul>
+    </div>
+    <div class="strat-box no-break">
+      <h3>SAQ (20%) — 40 min (3 Qs)</h3>
+      <ul>
+        <li>Q1 & Q2 have sources; Q3/Q4 → choose 1 (no source)</li>
+        <li>Use <strong>ACE</strong>: Answer the question · Cite specific evidence · Explain how it supports your answer</li>
+        <li>Be SPECIFIC: name dates, people, places, events</li>
+        <li>Name specific trade network (Silk Roads, Indian Ocean, Trans-Saharan) — not just "trade routes"</li>
+        <li>When asked about imperialism's effects: give BOTH colonizer AND colonized perspectives</li>
+        <li>Always link belief systems to BOTH political legitimacy AND social hierarchy</li>
+        <li><span class="badge teal">~13 min per Q</span></li>
+      </ul>
+    </div>
+    <div class="strat-box no-break">
+      <h3>MC Tips (40%) — 55 Qs/55 min</h3>
+      <ul>
+        <li>Stimulus-based (map, text, image, chart) — every question has a source</li>
+        <li>Eliminate 2 wrong answers → pick best remaining</li>
+        <li>Watch time period boundaries carefully</li>
+        <li>If unsure, move on and come back</li>
+        <li><span class="badge">⚠ #1 MISTAKE:</span> Vague answers. ALWAYS name SPECIFIC people, dates, places, events — not "some countries"</li>
+        <li><span class="badge">⚠</span> Cold War was fought through PROXY wars — never direct US-USSR combat. Name the specific proxy.</li>
+        <li><span class="badge">⚠</span> Encomienda ≠ Slavery (forced tribute/labor, legally distinct)</span></li>
+        <li><span class="badge">⚠</span> Japan was BOTH imperialized (Perry 1853) AND an imperialist (Meiji)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-top:5px; font-size:7pt; color:#999; border-top:1px solid #eee; padding-top:4px;">
+    Built from Ms. Spicer's AP World History materials — Important Concepts, Long Study Guide, and Timeline Docs · Print at 100% on 11×8.5" landscape paper for best results
+  </div>
+</div>
+
+</body>
+</html>
